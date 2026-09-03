@@ -1,0 +1,3 @@
+[submodule "docs/raylib-particles"]
+	path = docs/raylib-particles
+	url = https://github.com/0xIrakli/ParticleSim
