@@ -15,7 +15,7 @@ export class SimpleWalker extends Walker {
     this.p5.point(this.x, this.y);
   }
 
-  step(diagonalMoves = false) {
+  step(diagonalMoves = false, unitSteps = false) {
     if (!diagonalMoves) {
       const choice = this.p5.floor(this.p5.random(4));
       switch (choice) {
@@ -33,8 +33,8 @@ export class SimpleWalker extends Walker {
           break;
       }
     } else {
-      this.x += this.p5.floor(this.p5.random(3) - 1)
-      this.y += this.p5.floor(this.p5.random(3) - 1)
+      this.x += unitSteps ? this.p5.floor(this.p5.random(3) - 1) : this.p5.random(-1, 1);
+      this.y += unitSteps ? this.p5.floor(this.p5.random(3) - 1) : this.p5.random(-1, 1);
     }
     return this;
   }
