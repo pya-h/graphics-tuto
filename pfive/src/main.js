@@ -1,5 +1,6 @@
 import p5 from "p5";
 import { DownRightWalker } from "./walkers/walker";
+import MouseFollower from "./walkers/mouseFollower";
 
 const randomDistribution = (p) => {
   const count = 20;
@@ -45,7 +46,7 @@ const visualizer = (p) => {
     const barIndex = p.floor(p.random(count));
     // p.fill(backgroundColor, backgroundColor, backgroundColor);
     // p.noStroke()
-    p.erase()
+    p.erase();
     p.rect(barWidth * barIndex, 0, barWidth, h);
     states[barIndex] = p.floor(p.random(h));
     p.stroke(0);
@@ -60,17 +61,16 @@ const visualizer = (p) => {
   };
 };
 
-
-const specialWalker = p => {
-  const walker = new DownRightWalker(p, 400, 300);
+const specialWalker = (p) => {
+  const walkers = [new DownRightWalker(p, 200, 350), new MouseFollower(p, 600, 350)];
   p.setup = () => {
-    p.createCanvas(800, 600);
+    p.createCanvas(1024, 768);
     p.background(255);
-  }
+  };
 
   p.draw = () => {
-    walker.step(0.4).show();
-  }
-}
+    for (const walker of walkers) walker.step(0.1).show();
+  };
+};
 // new p5(randomDistribution);
 new p5(specialWalker);
