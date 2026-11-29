@@ -20,7 +20,7 @@ const simpleRandomWalkerSketch = (p) => {
     p.createCanvas(1024, 768);
     p.background(255);
     for (let i = 0; i < walkersCount; i++) {
-      walkers[i] = new SimpleWalker(p, 255 * (i + 1), 300, [(i%2) * 255, 0, Math.max(i - 1, 0) * 255]);
+      walkers[i] = new SimpleWalker(p, 255 * (i + 1), 300, [(i % 2) * 255, 0, Math.max(i - 1, 0) * 255]);
     }
   };
 
@@ -30,4 +30,3 @@ const simpleRandomWalkerSketch = (p) => {
     });
   };
 };
-new p5(simpleRandomWalkerSketch);

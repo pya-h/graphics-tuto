@@ -1,4 +1,5 @@
 import p5 from "p5";
+import { DownRightWalker } from "./walkers/walker";
 
 const randomDistribution = (p) => {
   const count = 20;
@@ -58,4 +59,18 @@ const visualizer = (p) => {
     await new Promise((res, rej) => setTimeout(res, 10));
   };
 };
-new p5(randomDistribution);
+
+
+const specialWalker = p => {
+  const walker = new DownRightWalker(p, 400, 300);
+  p.setup = () => {
+    p.createCanvas(800, 600);
+    p.background(255);
+  }
+
+  p.draw = () => {
+    walker.step(0.4).show();
+  }
+}
+// new p5(randomDistribution);
+new p5(specialWalker);

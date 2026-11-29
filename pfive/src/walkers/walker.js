@@ -6,15 +6,13 @@ export class Walker {
     this.color = color;
   }
 
-  show() {}
-  step() {}
-}
-export class SimpleWalker extends Walker {
   show() {
     this.p5.stroke(...this.color);
     this.p5.point(this.x, this.y);
   }
-
+  step(...args) {}
+}
+export class SimpleWalker extends Walker {
   step(diagonalMoves = false, unitSteps = false) {
     if (!diagonalMoves) {
       const choice = this.p5.floor(this.p5.random(4));
@@ -35,6 +33,26 @@ export class SimpleWalker extends Walker {
     } else {
       this.x += unitSteps ? this.p5.floor(this.p5.random(3) - 1) : this.p5.random(-1, 1);
       this.y += unitSteps ? this.p5.floor(this.p5.random(3) - 1) : this.p5.random(-1, 1);
+    }
+    return this;
+  }
+}
+
+export class DownRightWalker extends Walker {
+  step(tendencyPercentage = 0.5) {
+    const choice = this.p5.random(10);
+    const highTendencyThreshold = tendencyPercentage * 10;
+    const downThreshold = highTendencyThreshold / 2;
+    const upThreshold = highTendencyThreshold + (10 - highTendencyThreshold) / 2;
+    console.log(downThreshold, highTendencyThreshold, upThreshold)
+    if (choice < downThreshold) {
+      this.y++;
+    } else if (choice < highTendencyThreshold) {
+      this.x++;
+    } else if (choice < upThreshold) {
+      this.y--;
+    } else {
+      this.x--;
     }
     return this;
   }
