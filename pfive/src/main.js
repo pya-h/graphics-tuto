@@ -1,6 +1,8 @@
 import p5 from "p5";
 import { DownRightWalker } from "./walkers/walker";
 import MouseFollower from "./walkers/mouseFollower";
+import paintSplatter from "./gaussian/splatter";
+import { GaussianWalker } from "./walkers/gaussianWalker";
 
 const randomDistribution = (p) => {
   const count = 20;
@@ -72,5 +74,20 @@ const specialWalker = (p) => {
     for (const walker of walkers) walker.step(0.1).show();
   };
 };
+
+const gaussianWalker = p => {
+  const width = 800, height = 600;
+  const w = new GaussianWalker(p, width / 2, height / 2);
+  p.setup = () => {
+    p.createCanvas(width, height);
+    p.background(255);
+  }
+
+  p.draw = () => {
+    w.step().show();
+  }
+}
 // new p5(randomDistribution);
-new p5(specialWalker);
+// new p5(specialWalker);
+// new p5(paintSplatter);
+new p5(gaussianWalker);
