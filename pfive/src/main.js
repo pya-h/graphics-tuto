@@ -1,8 +1,9 @@
 import p5 from "p5";
-import { DownRightWalker } from "./walkers/walker";
+import { DownRightWalker, LevyFlightWalker } from "./walkers/walker";
 import MouseFollower from "./walkers/mouseFollower";
 import paintSplatter from "./gaussian/splatter";
 import { GaussianWalker } from "./walkers/gaussianWalker";
+import { CustomDistributionWalker } from "./walkers/customDistWalker";
 
 const randomDistribution = (p) => {
   const count = 20;
@@ -75,19 +76,23 @@ const specialWalker = (p) => {
   };
 };
 
-const gaussianWalker = p => {
-  const width = 800, height = 600;
-  const w = new GaussianWalker(p, width / 2, height / 2);
+const gaussianCustomLevyFlightWalker = (p) => {
+  const width = 1600,
+    height = 900;
+  const walkers = [GaussianWalker, CustomDistributionWalker, LevyFlightWalker].map(
+    (cls, idx) => new cls(p, ((idx + 1) * width) / 4, height / 2),
+  );
+
   p.setup = () => {
     p.createCanvas(width, height);
     p.background(255);
-  }
+  };
 
   p.draw = () => {
-    w.step().show();
-  }
-}
+    walkers.forEach(w => w.step().show());
+  };
+};
 // new p5(randomDistribution);
 // new p5(specialWalker);
 // new p5(paintSplatter);
-new p5(gaussianWalker);
+new p5(gaussianCustomLevyFlightWalker);

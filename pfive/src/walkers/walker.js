@@ -44,7 +44,7 @@ export class DownRightWalker extends Walker {
     const highTendencyThreshold = tendencyPercentage * 10;
     const downThreshold = highTendencyThreshold / 2;
     const upThreshold = highTendencyThreshold + (10 - highTendencyThreshold) / 2;
-    console.log(downThreshold, highTendencyThreshold, upThreshold)
+    console.log(downThreshold, highTendencyThreshold, upThreshold);
     if (choice < downThreshold) {
       this.y++;
     } else if (choice < highTendencyThreshold) {
@@ -53,6 +53,20 @@ export class DownRightWalker extends Walker {
       this.y--;
     } else {
       this.x--;
+    }
+    return this;
+  }
+}
+
+export class LevyFlightWalker extends Walker {
+  step(flightTendency = 0.01) {
+    const r = this.p5.random(1);
+    if (r <= flightTendency) {
+      this.x += this.p5.random(-10, 10);
+      this.y += this.p5.random(-10, 10);
+    } else {
+      this.x += this.p5.random(-1, 1);
+      this.y += this.p5.random(-1, 1);
     }
     return this;
   }
