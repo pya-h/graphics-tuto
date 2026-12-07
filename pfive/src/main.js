@@ -4,6 +4,7 @@ import MouseFollower from "./walkers/mouseFollower";
 import paintSplatter from "./gaussian/splatter";
 import { GaussianWalker } from "./walkers/gaussianWalker";
 import { CustomDistributionWalker } from "./walkers/customDistWalker";
+import { PerlinNoiseWalker } from "./walkers/perlinNoise";
 
 const randomDistribution = (p) => {
   const count = 20;
@@ -92,7 +93,22 @@ const gaussianCustomLevyFlightWalker = (p) => {
     walkers.forEach(w => w.step().show());
   };
 };
+
+const perlinNoiseWalker = p => {
+  const width = 1600,
+    height = 900;
+  const w = new PerlinNoiseWalker(p, width, height, true, 100);
+  p.setup = () => {
+    p.createCanvas(width, height);
+    p.background(255);
+  }
+
+  p.draw = () => {
+    w.step().show();
+  }
+}
 // new p5(randomDistribution);
 // new p5(specialWalker);
 // new p5(paintSplatter);
-new p5(gaussianCustomLevyFlightWalker);
+// new p5(gaussianCustomLevyFlightWalker);
+new p5(perlinNoiseWalker);
