@@ -3,11 +3,12 @@
 
 void RandomWalker::show() {
   BeginDrawing();
-  DrawPixel(this->x, this->y, this->color);
+  // DrawPixel((int)this->x, (int)this->y, this->color);
+  DrawPixelV(Vector2{this->x, this->y}, this->color);
   EndDrawing();
 }
 
-RandomWalker& RandomWalker::step() {
+RandomWalker &RandomWalker::step() {
   this->x +=
       GetRandomValue(-(int)this->MAX_STEP_SIZE, (int)this->MAX_STEP_SIZE);
   this->y +=
