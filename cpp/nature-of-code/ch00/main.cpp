@@ -21,4 +21,5 @@ int main() {
     normalWalker.step().show();
     gaussianWalker.step().show();
   }
+  CloseWindow();
 }

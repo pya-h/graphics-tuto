@@ -18,4 +18,5 @@ int main() {
     prevX = x, prevY = y;
     EndDrawing();
   }
+  CloseWindow();
 }
