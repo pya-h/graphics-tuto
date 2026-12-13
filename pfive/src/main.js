@@ -5,6 +5,7 @@ import paintSplatter from "./gaussian/splatter";
 import { GaussianWalker } from "./walkers/gaussianWalker";
 import { CustomDistributionWalker } from "./walkers/customDistWalker";
 import { PerlinNoiseWalker } from "./walkers/perlinNoise";
+import { Mover } from "./mover/mover";
 
 const randomDistribution = (p) => {
   const count = 20;
@@ -111,4 +112,21 @@ const perlinNoiseWalker = p => {
 // new p5(specialWalker);
 // new p5(paintSplatter);
 // new p5(gaussianCustomLevyFlightWalker);
-new p5(perlinNoiseWalker);
+// new p5(perlinNoiseWalker);
+
+const simpleMover = p => {
+  const width = 1600,
+    height = 900;
+  const mover = new Mover(p, width, height);
+  p.setup = () => {
+    p.createCanvas(width, height);
+
+  }
+
+  p.draw = () => {
+    mover.update();
+    mover.show();
+  }
+}
+
+new p5(simpleMover)
