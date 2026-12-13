@@ -129,4 +129,23 @@ const simpleMover = p => {
   }
 }
 
-new p5(simpleMover)
+const mouseAccelerator = p => {
+  const width = 1600,
+    height = 900;
+  const mover = new Mover(p, width, height);
+  p.setup = () => {
+    p.createCanvas(width, height);
+    mover.setAccelerator(() => {
+      const diff = p.createVector(p.mouseX, p.mouseY).sub(mover.position);
+      const diffValue = diff.mag();
+      diff.normalize();
+      return diff.div(diffValue) // this makes the mover accelerates faster in contrast to distance
+    })
+  }
+
+  p.draw = () => {
+    mover.update(false);
+    mover.show();
+  }
+}
+new p5(mouseAccelerator)

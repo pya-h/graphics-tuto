@@ -13,12 +13,15 @@ export class Mover {
         : () => (this.acceleration != null ? this.acceleration : p5.createVector(0.001, 0.001));
   }
 
+  setAccelerator(f) {
+    this.accelerate = f;
+  }
   checkEdges(bounce = true) {
     if (!bounce) {
       if (this.position.x >= this.width) {
         this.position.x = 0;
       } else if (this.position.x < 0) {
-        rhis.position.x = his.width;
+        this.position.x = this.width;
       }
       if (this.position.y > this.height) {
         this.position.y = 0;
