@@ -2,19 +2,21 @@
 #include <raymath.h>
 
 struct Mover {
-private:
+protected:
   Vector2 position, velocity, acceleration;
   int width, height;
   const float max_speed;
   float radius;
-
+  Color color = BLACK;
 public:
   Mover(int width, int height, float x = 0, float y = 0, float max_speed = 50,
         float radius = 10)
       : width(width), height(height), position{x, y}, velocity{0.0f, 0.0f},
-        acceleration{0.01f, 0.01f}, max_speed(max_speed), radius(radius) {}
+        acceleration{0.001f, 0.001f}, max_speed(max_speed), radius(radius) {}
 
-  virtual void update() {
+  virtual void accelerate() {}
+  void update() {
+    this->accelerate();
     this->velocity = Vector2Add(this->velocity, this->acceleration);
     this->check_speed_limits();
     this->position = this->position + this->velocity; // Only available in C++
@@ -61,6 +63,18 @@ public:
 
   void show() {
     ClearBackground(RAYWHITE);
-    DrawCircleV(this->position, this->radius, BLACK);
+    DrawCircleV(this->position, this->radius, this->color);
+  }
+
+  Vector2 get_position() {
+      return this->position;
+  }
+
+  Vector2 get_velocity() {
+      return this->velocity;
+  }
+
+  Vector2 get_acceleration() {
+      return this->acceleration;
   }
 };
